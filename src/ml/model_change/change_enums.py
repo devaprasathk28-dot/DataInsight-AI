@@ -1,0 +1,222 @@
+"""Phase 32: Continuous Improvement & Model Change Intelligence Enums.
+
+Defines all formal taxonomies, statuses, triggers, and classifications for
+model change governance without automated side effects.
+"""
+
+from enum import Enum
+
+
+class ChangeRequestStatus(str, Enum):
+    """Canonical lifecycle states of a Model Change Request."""
+    DRAFT = "DRAFT"
+    VALIDATING = "VALIDATING"
+    EVIDENCE_REQUIRED = "EVIDENCE_REQUIRED"
+    ELIGIBLE_FOR_REVIEW = "ELIGIBLE_FOR_REVIEW"
+    PENDING_APPROVAL = "PENDING_APPROVAL"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+    DEFERRED = "DEFERRED"
+    IN_PROGRESS = "IN_PROGRESS"
+    COMPLETED = "COMPLETED"
+    CANCELLED = "CANCELLED"
+    SUPERSEDED = "SUPERSEDED"
+    INVALID = "INVALID"
+    UNKNOWN = "UNKNOWN"
+
+
+class TriggerType(str, Enum):
+    """Observation sources initiating change assessment."""
+    PERFORMANCE_DEGRADATION = "PERFORMANCE_DEGRADATION"
+    PERSISTENT_DRIFT = "PERSISTENT_DRIFT"
+    CONCEPT_DRIFT_SIGNAL = "CONCEPT_DRIFT_SIGNAL"
+    DATA_QUALITY_DEGRADATION = "DATA_QUALITY_DEGRADATION"
+    RECURRING_INCIDENT = "RECURRING_INCIDENT"
+    OPERATIONAL_LIMITATION = "OPERATIONAL_LIMITATION"
+    BUSINESS_REQUIREMENT_CHANGE = "BUSINESS_REQUIREMENT_CHANGE"
+    DATA_DISTRIBUTION_CHANGE = "DATA_DISTRIBUTION_CHANGE"
+    MODEL_LIMITATION = "MODEL_LIMITATION"
+    SECURITY_OR_COMPLIANCE_CHANGE = "SECURITY_OR_COMPLIANCE_CHANGE"
+    MANUAL_REVIEW = "MANUAL_REVIEW"
+    UNKNOWN = "UNKNOWN"
+
+
+class TriggerSeverity(str, Enum):
+    """Severity category of a change trigger."""
+    INFORMATIONAL = "INFORMATIONAL"
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+    CRITICAL = "CRITICAL"
+    UNKNOWN = "UNKNOWN"
+
+
+class ChangeHypothesisType(str, Enum):
+    """Candidate hypotheses explaining model inadequacy."""
+    MODEL_DECAY = "MODEL_DECAY"
+    DATA_DRIFT = "DATA_DRIFT"
+    CONCEPT_DRIFT = "CONCEPT_DRIFT"
+    DATA_QUALITY = "DATA_QUALITY"
+    FEATURE_PIPELINE = "FEATURE_PIPELINE"
+    LABEL_QUALITY = "LABEL_QUALITY"
+    POPULATION_SHIFT = "POPULATION_SHIFT"
+    BUSINESS_SHIFT = "BUSINESS_SHIFT"
+    MODEL_CAPACITY = "MODEL_CAPACITY"
+    ALGORITHM_LIMITATION = "ALGORITHM_LIMITATION"
+    OPERATIONAL_LIMITATION = "OPERATIONAL_LIMITATION"
+    UNKNOWN = "UNKNOWN"
+
+
+class HypothesisStatus(str, Enum):
+    """Evidence confidence in a change hypothesis."""
+    UNKNOWN = "UNKNOWN"
+    SUSPECTED = "SUSPECTED"
+    SUPPORTED = "SUPPORTED"
+    CONFIRMED = "CONFIRMED"
+    CONFLICTING = "CONFLICTING"
+    REJECTED = "REJECTED"
+
+
+class ModelChangeType(str, Enum):
+    """Categorization of proposed model change actions."""
+    NO_CHANGE = "NO_CHANGE"
+    RETRAIN_MODEL = "RETRAIN_MODEL"
+    RECALIBRATE_MODEL = "RECALIBRATE_MODEL"
+    UPDATE_FEATURES = "UPDATE_FEATURES"
+    UPDATE_DATA = "UPDATE_DATA"
+    UPDATE_LABELING = "UPDATE_LABELING"
+    UPDATE_PREPROCESSING = "UPDATE_PREPROCESSING"
+    CHANGE_ALGORITHM = "CHANGE_ALGORITHM"
+    CHANGE_MODEL_CLASS = "CHANGE_MODEL_CLASS"
+    CHANGE_MONITORING = "CHANGE_MONITORING"
+    CHANGE_DEPLOYMENT_CONFIGURATION = "CHANGE_DEPLOYMENT_CONFIGURATION"
+    RETIRE_MODEL = "RETIRE_MODEL"
+    RESEARCH_REQUIRED = "RESEARCH_REQUIRED"
+    UNKNOWN = "UNKNOWN"
+
+
+class ChangeScope(str, Enum):
+    """Architectural scope of the proposed modification."""
+    MODEL_ONLY = "MODEL_ONLY"
+    DATA_ONLY = "DATA_ONLY"
+    FEATURE_ONLY = "FEATURE_ONLY"
+    LABEL_ONLY = "LABEL_ONLY"
+    PIPELINE_ONLY = "PIPELINE_ONLY"
+    MODEL_AND_DATA = "MODEL_AND_DATA"
+    MODEL_AND_FEATURE = "MODEL_AND_FEATURE"
+    MULTI_COMPONENT = "MULTI_COMPONENT"
+    SYSTEM_LEVEL = "SYSTEM_LEVEL"
+    UNKNOWN = "UNKNOWN"
+
+
+class RetrainingEligibilityStatus(str, Enum):
+    """Assessment of whether retraining is justified for evaluation."""
+    NOT_JUSTIFIED = "NOT_JUSTIFIED"
+    POSSIBLE = "POSSIBLE"
+    JUSTIFIED_FOR_REVIEW = "JUSTIFIED_FOR_REVIEW"
+    INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
+    BLOCKED = "BLOCKED"
+    CONFLICTING = "CONFLICTING"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+
+
+class DataChangeOperation(str, Enum):
+    """Proposed data layer modification operations."""
+    ADD_NEW_DATA = "ADD_NEW_DATA"
+    REFRESH_DATA = "REFRESH_DATA"
+    REBALANCE_DATA = "REBALANCE_DATA"
+    RELABEL_DATA = "RELABEL_DATA"
+    REMOVE_INVALID_DATA = "REMOVE_INVALID_DATA"
+    UPDATE_DATA_WINDOW = "UPDATE_DATA_WINDOW"
+    CHANGE_SAMPLING_POLICY = "CHANGE_SAMPLING_POLICY"
+    NO_DATA_CHANGE = "NO_DATA_CHANGE"
+    UNKNOWN = "UNKNOWN"
+
+
+class FeatureChangeOperation(str, Enum):
+    """Proposed feature engineering modification operations."""
+    ADD_FEATURE = "ADD_FEATURE"
+    REMOVE_FEATURE = "REMOVE_FEATURE"
+    REPLACE_FEATURE = "REPLACE_FEATURE"
+    UPDATE_TRANSFORMATION = "UPDATE_TRANSFORMATION"
+    UPDATE_ENCODING = "UPDATE_ENCODING"
+    UPDATE_AGGREGATION = "UPDATE_AGGREGATION"
+    NO_FEATURE_CHANGE = "NO_FEATURE_CHANGE"
+    UNKNOWN = "UNKNOWN"
+
+
+class ChangeRiskCategory(str, Enum):
+    """Risk domain categories associated with model change."""
+    DATA_RISK = "DATA_RISK"
+    LABEL_RISK = "LABEL_RISK"
+    FEATURE_RISK = "FEATURE_RISK"
+    MODEL_RISK = "MODEL_RISK"
+    PIPELINE_RISK = "PIPELINE_RISK"
+    PERFORMANCE_RISK = "PERFORMANCE_RISK"
+    OPERATIONAL_RISK = "OPERATIONAL_RISK"
+    SECURITY_RISK = "SECURITY_RISK"
+    COMPLIANCE_RISK = "COMPLIANCE_RISK"
+    REPRODUCIBILITY_RISK = "REPRODUCIBILITY_RISK"
+    ROLLBACK_RISK = "ROLLBACK_RISK"
+    UNKNOWN = "UNKNOWN"
+
+
+class ChangeRiskLevel(str, Enum):
+    """Discrete risk severity evaluation."""
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+    CRITICAL = "CRITICAL"
+    UNKNOWN = "UNKNOWN"
+
+
+class BaselineCompatibilityStatus(str, Enum):
+    """Compatibility state between historical baselines and proposed model."""
+    COMPATIBLE = "COMPATIBLE"
+    PARTIALLY_COMPATIBLE = "PARTIALLY_COMPATIBLE"
+    INCOMPATIBLE = "INCOMPATIBLE"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+
+
+class ChangeApprovalStatus(str, Enum):
+    """Human governance decision states for change requests."""
+    NOT_REQUESTED = "NOT_REQUESTED"
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+    DEFERRED = "DEFERRED"
+    REVOKED = "REVOKED"
+    EXPIRED = "EXPIRED"
+
+
+class ChangeFreezeReason(str, Enum):
+    """Operational or governance freeze conditions."""
+    CRITICAL_INCIDENT = "CRITICAL_INCIDENT"
+    INSUFFICIENT_DATA = "INSUFFICIENT_DATA"
+    UNRESOLVED_CONFLICT = "UNRESOLVED_CONFLICT"
+    SECURITY_REVIEW = "SECURITY_REVIEW"
+    COMPLIANCE_REVIEW = "COMPLIANCE_REVIEW"
+    RESOURCE_CONSTRAINT = "RESOURCE_CONSTRAINT"
+    BUSINESS_FREEZE = "BUSINESS_FREEZE"
+    UNKNOWN = "UNKNOWN"
+
+
+class ImprovementPriority(str, Enum):
+    """Explicit governance priority level."""
+    CRITICAL = "CRITICAL"
+    HIGH = "HIGH"
+    MEDIUM = "MEDIUM"
+    LOW = "LOW"
+    NOT_SPECIFIED = "NOT_SPECIFIED"
+
+
+class PrioritySource(str, Enum):
+    """Origin of the improvement priority assignment."""
+    POLICY = "POLICY"
+    HUMAN = "HUMAN"
+    INCIDENT = "INCIDENT"
+    BUSINESS = "BUSINESS"
+    MONITORING = "MONITORING"
+    UNKNOWN = "UNKNOWN"

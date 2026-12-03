@@ -1,0 +1,4 @@
+Model,R²,MAE,RMSE
+Random Forest,0.6939,5.096,6.458
+Extra Trees,0.8038,3.947,5.171
+XGBoost,0.7104,4.705,6.281

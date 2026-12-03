@@ -1,0 +1,4 @@
+Strategy,Micro F1,Macro F1,Weighted F1,Hamming Loss,Jaccard Score,Subset Accuracy
+Binary Relevance,0.9982,0.8993,0.9976,0.0015,0.9912,0.985
+Classifier Chains,0.9975,0.9844,0.9976,0.002,0.9907,0.98
+MultiOutputClassifier,0.9982,0.8993,0.9976,0.0015,0.9912,0.985

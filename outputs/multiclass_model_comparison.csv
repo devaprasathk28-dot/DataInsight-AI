@@ -1,0 +1,5 @@
+Model,Accuracy,Macro F1,Macro Precision,Macro Recall,Weighted F1,ROC-AUC (OvR)
+Logistic Regression,0.485,0.3467,0.3784,0.34,0.4752,0.785
+Random Forest,0.68,0.539,0.6017,0.5172,0.6726,0.895
+Extra Trees,0.685,0.5211,0.574,0.5079,0.6718,0.9069
+XGBoost,0.71,0.5795,0.6045,0.5673,0.7058,0.8475

@@ -1,0 +1,347 @@
+"""
+Phase 37: AI Incident, Harm & Safety Intelligence - Canonical Enums.
+
+Defines all categorical states, incident types, severity levels, harm levels, causality states,
+and review statuses for Phase 37.
+
+CRITICAL INVARIANTS:
+- Incident != Risk
+- Incident Signal != Confirmed Incident
+- Incident != Harm
+- Potential Harm != Observed Harm
+- Observed Harm != Model-Caused Harm
+- Correlation != Causation
+- Root-Cause Hypothesis != Confirmed Root Cause
+- Near Miss != Harmful Incident
+- Safety Concern != Safety Failure
+- Mitigation Recommendation != Executed Remediation
+- Risk Link != Causal Link
+- Shared Dependency != Shared Root Cause
+- Investigation != Confirmed Cause
+- Inconclusive != Failed
+- Unknown != No Incident
+- Conflicting != False
+- Absence of Evidence != Absence of Harm
+"""
+
+from enum import Enum
+
+
+class IncidentState(str, Enum):
+    """Explicit Lifecycle State of an Incident."""
+    DETECTED = "DETECTED"
+    REPORTED = "REPORTED"
+    TRIAGED = "TRIAGED"
+    UNDER_INVESTIGATION = "UNDER_INVESTIGATION"
+    SUBSTANTIATED = "SUBSTANTIATED"
+    CONTAINED = "CONTAINED"
+    RECOVERED = "RECOVERED"
+    CLOSED = "CLOSED"
+    REOPENED = "REOPENED"
+    SUPERSEDED = "SUPERSEDED"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+    # Backward-compatible aliases retained for legacy code paths while the
+    # canonical state model remains aligned to the Phase 37 contract.
+    INVESTIGATING = UNDER_INVESTIGATION
+    MITIGATION_PENDING = CONTAINED
+    FALSE_ALARM = CLOSED
+    DISMISSED = CLOSED
+    INCONCLUSIVE = UNKNOWN
+    RESOLVED = RECOVERED
+
+
+class IncidentType(str, Enum):
+    """Canonical Incident Types."""
+    MODEL_FAILURE = "MODEL_FAILURE"
+    DATA_FAILURE = "DATA_FAILURE"
+    DATA_QUALITY = "DATA_QUALITY"
+    DATA_CORRUPTION = "DATA_CORRUPTION"
+    DATA_DRIFT_FAILURE = "DATA_DRIFT_FAILURE"
+    DRIFT = "DRIFT"
+    PERFORMANCE_DEGRADATION = "PERFORMANCE_DEGRADATION"
+    OPERATIONAL_FAILURE = "OPERATIONAL_FAILURE"
+    AVAILABILITY = "AVAILABILITY"
+    LATENCY = "LATENCY"
+    SECURITY = "SECURITY"
+    SECURITY_VULNERABILITY = "SECURITY_VULNERABILITY"
+    PRIVACY = "PRIVACY"
+    FAIRNESS = "FAIRNESS"
+    FAIRNESS_DEGRADATION = "FAIRNESS_DEGRADATION"
+    SAFETY = "SAFETY"
+    SAFETY_POLICY_VIOLATION = "SAFETY_POLICY_VIOLATION"
+    UNEXPECTED_MODEL_OUTPUT = "UNEXPECTED_MODEL_OUTPUT"
+    REGRESSION = "REGRESSION"
+    MISUSE = "MISUSE"
+    ABUSE = "ABUSE"
+    HUMAN_OVERSIGHT = "HUMAN_OVERSIGHT"
+    EXPLAINABILITY = "EXPLAINABILITY"
+    DEPENDENCY = "DEPENDENCY"
+    DEPENDENCY_FAILURE = "DEPENDENCY_FAILURE"
+    SUPPLY_CHAIN = "SUPPLY_CHAIN"
+    CHANGE_RELATED = "CHANGE_RELATED"
+    RELEASE_RELATED = "RELEASE_RELATED"
+    COMPLIANCE = "COMPLIANCE"
+    GOVERNANCE = "GOVERNANCE"
+    UNKNOWN = "UNKNOWN"
+
+
+class IncidentSignalState(str, Enum):
+    """Lifecycle State for an Incident Signal."""
+    NEW = "NEW"
+    TRIAGED = "TRIAGED"
+    CORROBORATED = "CORROBORATED"
+    DISMISSED = "DISMISSED"
+    ESCALATED = "ESCALATED"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+
+class IncidentSeverity(str, Enum):
+    """Categorical Severity State."""
+    CRITICAL = "CRITICAL"
+    HIGH = "HIGH"
+    MEDIUM = "MEDIUM"
+    LOW = "LOW"
+    INFORMATIONAL = "INFORMATIONAL"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+
+class IncidentImpactDomain(str, Enum):
+    """Explicit Impact Domain Category."""
+    INDIVIDUAL = "INDIVIDUAL"
+    CUSTOMER = "CUSTOMER"
+    EMPLOYEE = "EMPLOYEE"
+    STUDENT = "STUDENT"
+    PATIENT = "PATIENT"
+    COMMUNITY = "COMMUNITY"
+    ORGANIZATION = "ORGANIZATION"
+    FINANCIAL = "FINANCIAL"
+    OPERATIONAL = "OPERATIONAL"
+    REPUTATIONAL = "REPUTATIONAL"
+    SECURITY = "SECURITY"
+    PRIVACY = "PRIVACY"
+    SAFETY = "SAFETY"
+    ENVIRONMENTAL = "ENVIRONMENTAL"
+    SYSTEMIC = "SYSTEMIC"
+    UNKNOWN = "UNKNOWN"
+
+
+class IncidentImpactStatus(str, Enum):
+    """Impact State."""
+    POTENTIAL = "POTENTIAL"
+    OBSERVED = "OBSERVED"
+    CORROBORATED = "CORROBORATED"
+    CONFIRMED = "CONFIRMED"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+
+class HarmState(str, Enum):
+    """Explicit Harm Assessment State."""
+    NONE_OBSERVED = "NONE_OBSERVED"
+    NO_HARM_OBSERVED = "NO_HARM_OBSERVED"
+    POTENTIAL = "POTENTIAL"
+    OBSERVED = "OBSERVED"
+    CORROBORATED = "CORROBORATED"
+    CONFIRMED = "CONFIRMED"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+
+class CausalityState(str, Enum):
+    """Epistemic Causality State."""
+    NOT_ASSESSED = "NOT_ASSESSED"
+    UNKNOWN = "UNKNOWN"
+    SUSPECTED = "SUSPECTED"
+    SUPPORTED = "SUPPORTED"
+    CONFIRMED = "CONFIRMED"
+    REFUTED = "REFUTED"
+    CONFLICTING = "CONFLICTING"
+
+
+class RootCauseHypothesisStatus(str, Enum):
+    """Hypothesis Evaluation State."""
+    PROPOSED = "PROPOSED"
+    SUPPORTED = "SUPPORTED"
+    CONFIRMED = "CONFIRMED"
+    REFUTED = "REFUTED"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+
+class RootCauseCategory(str, Enum):
+    """Root Cause Taxonomy Categories."""
+    DATA_QUALITY = "DATA_QUALITY"
+    DATA_DRIFT = "DATA_DRIFT"
+    MODEL_BEHAVIOR = "MODEL_BEHAVIOR"
+    FEATURE_PIPELINE = "FEATURE_PIPELINE"
+    DEPENDENCY = "DEPENDENCY"
+    INFRASTRUCTURE = "INFRASTRUCTURE"
+    DEPLOYMENT = "DEPLOYMENT"
+    CONFIGURATION = "CONFIGURATION"
+    HUMAN_PROCESS = "HUMAN_PROCESS"
+    MISUSE = "MISUSE"
+    SECURITY = "SECURITY"
+    UNKNOWN = "UNKNOWN"
+
+
+class TimelineEventType(str, Enum):
+    """Timeline Event Classifications."""
+    OBSERVATION = "OBSERVATION"
+    SIGNAL = "SIGNAL"
+    DETECTION = "DETECTION"
+    REPORT = "REPORT"
+    TRIAGE = "TRIAGE"
+    ESCALATION = "ESCALATION"
+    INVESTIGATION = "INVESTIGATION"
+    EVIDENCE_ADDED = "EVIDENCE_ADDED"
+    IMPACT_OBSERVED = "IMPACT_OBSERVED"
+    CONTAINMENT = "CONTAINMENT"
+    RECOVERY = "RECOVERY"
+    REVIEW = "REVIEW"
+    CLOSURE = "CLOSURE"
+
+
+class NearMissState(str, Enum):
+    """Near Miss Identification State."""
+    IDENTIFIED = "IDENTIFIED"
+    CORROBORATED = "CORROBORATED"
+    CONFIRMED = "CONFIRMED"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+
+class SafetyEventState(str, Enum):
+    """Safety State Progression."""
+    SAFETY_SIGNAL = "SAFETY_SIGNAL"
+    SAFETY_CONCERN = "SAFETY_CONCERN"
+    SAFETY_EVENT = "SAFETY_EVENT"
+    SAFETY_INCIDENT = "SAFETY_INCIDENT"
+    SAFETY_FAILURE = "SAFETY_FAILURE"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+
+class PartyCertainty(str, Enum):
+    """Certainty Level for Affected Parties."""
+    CONFIRMED = "CONFIRMED"
+    CORROBORATED = "CORROBORATED"
+    POSSIBLE = "POSSIBLE"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTING = "CONFLICTING"
+
+
+class IncidentEvidenceType(str, Enum):
+    """Incident Evidence Source Categories."""
+    TELEMETRY = "TELEMETRY"
+    LOG = "LOG"
+    SYSTEM_LOG = "SYSTEM_LOG"
+    MODEL_OUTPUT = "MODEL_OUTPUT"
+    USER_REPORT = "USER_REPORT"
+    OPERATOR_REPORT = "OPERATOR_REPORT"
+    MONITORING_ALERT = "MONITORING_ALERT"
+    SECURITY_EVENT = "SECURITY_EVENT"
+    DATA_QUALITY_EVENT = "DATA_QUALITY_EVENT"
+    DATASET_METRIC = "DATASET_METRIC"
+    PERFORMANCE_METRIC = "PERFORMANCE_METRIC"
+    AUDIT_RECORD = "AUDIT_RECORD"
+    GOVERNANCE_RECORD = "GOVERNANCE_RECORD"
+    HUMAN_REVIEW = "HUMAN_REVIEW"
+    EXTERNAL_REPORT = "EXTERNAL_REPORT"
+    OTHER = "OTHER"
+
+
+class IncidentEvidenceStrength(str, Enum):
+    """Epistemic Strength of Incident Evidence."""
+    DIRECT = "DIRECT"
+    CORROBORATED = "CORROBORATED"
+    STRONG = "STRONG"
+    INDIRECT = "INDIRECT"
+    UNVERIFIED = "UNVERIFIED"
+    CONFLICTING = "CONFLICTING"
+    UNKNOWN = "UNKNOWN"
+
+
+class InvestigationStatus(str, Enum):
+    """State of an Incident Investigation."""
+    PLANNED = "PLANNED"
+    ACTIVE = "ACTIVE"
+    PAUSED = "PAUSED"
+    COMPLETED = "COMPLETED"
+    INCONCLUSIVE = "INCONCLUSIVE"
+    CANCELLED = "CANCELLED"
+    UNKNOWN = "UNKNOWN"
+
+
+class IncidentFindingCategory(str, Enum):
+    """Categorical Incident Finding Types."""
+    RECURRING_FAILURE = "RECURRING_FAILURE"
+    UNEXPECTED_BEHAVIOR = "UNEXPECTED_BEHAVIOR"
+    DATA_FAILURE = "DATA_FAILURE"
+    MODEL_FAILURE = "MODEL_FAILURE"
+    OPERATIONAL_FAILURE = "OPERATIONAL_FAILURE"
+    SECURITY_CONCERN = "SECURITY_CONCERN"
+    PRIVACY_CONCERN = "PRIVACY_CONCERN"
+    FAIRNESS_CONCERN = "FAIRNESS_CONCERN"
+    SAFETY_CONCERN = "SAFETY_CONCERN"
+    OVERSIGHT_GAP = "OVERSIGHT_GAP"
+    CONTROL_GAP = "CONTROL_GAP"
+    EVIDENCE_GAP = "EVIDENCE_GAP"
+    ROOT_CAUSE_UNCERTAIN = "ROOT_CAUSE_UNCERTAIN"
+    CONFLICTING_EVIDENCE = "CONFLICTING_EVIDENCE"
+    UNKNOWN = "UNKNOWN"
+
+
+class CorrectiveActionType(str, Enum):
+    """Advisory Action Recommendation Types."""
+    INVESTIGATE = "INVESTIGATE"
+    MONITOR = "MONITOR"
+    VALIDATE = "VALIDATE"
+    REVIEW_DATA = "REVIEW_DATA"
+    REVIEW_MODEL = "REVIEW_MODEL"
+    REVIEW_DEPENDENCY = "REVIEW_DEPENDENCY"
+    REVIEW_CONFIGURATION = "REVIEW_CONFIGURATION"
+    REVIEW_GOVERNANCE = "REVIEW_GOVERNANCE"
+    REVIEW_HUMAN_PROCESS = "REVIEW_HUMAN_PROCESS"
+    CONSIDER_CONTAINMENT = "CONSIDER_CONTAINMENT"
+    CONSIDER_ROLLBACK = "CONSIDER_ROLLBACK"
+    CONSIDER_RETRAINING = "CONSIDER_RETRAINING"
+
+
+class IncidentReviewDecision(str, Enum):
+    """Human Review Outcome."""
+    SUBSTANTIATED = "SUBSTANTIATED"
+    NOT_SUBSTANTIATED = "NOT_SUBSTANTIATED"
+    INCONCLUSIVE = "INCONCLUSIVE"
+    UNDER_INVESTIGATION = "UNDER_INVESTIGATION"
+    MITIGATION_RECOMMENDED = "MITIGATION_RECOMMENDED"
+    ESCALATED = "ESCALATED"
+    DEFERRED = "DEFERRED"
+    CLOSED = "CLOSED"
+    REOPENED = "REOPENED"
+    UNKNOWN = "UNKNOWN"
+
+
+class SafetyCaseStatus(str, Enum):
+    """Safety Case Assessment Status."""
+    DRAFT = "DRAFT"
+    UNDER_REVIEW = "UNDER_REVIEW"
+    SUPPORTED = "SUPPORTED"
+    CONDITIONALLY_SUPPORTED = "CONDITIONALLY_SUPPORTED"
+    UNSUPPORTED = "UNSUPPORTED"
+    CONFLICTING = "CONFLICTING"
+    UNKNOWN = "UNKNOWN"
+
+
+class RecurrenceRelation(str, Enum):
+    """Relationship between recurrent incidents."""
+    SAME_MODEL = "SAME_MODEL"
+    SAME_FAILURE_MODE = "SAME_FAILURE_MODE"
+    SAME_DEPENDENCY = "SAME_DEPENDENCY"
+    SAME_DATA_SOURCE = "SAME_DATA_SOURCE"
+    SAME_RELEASE = "SAME_RELEASE"
+    SAME_RISK = "SAME_RISK"
+    SAME_ROOT_CAUSE_HYPOTHESIS = "SAME_ROOT_CAUSE_HYPOTHESIS"

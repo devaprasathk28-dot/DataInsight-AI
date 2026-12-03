@@ -1,0 +1,26 @@
+[project]
+name = "datainsight-ai"
+version = "1.0.0rc0"
+description = "Enterprise Dataset Readiness, Health Profiling, Model Resilience & Discovery Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = [
+    ".git",
+    ".claude",
+    ".vscode",
+    "venv",
+    ".venv",
+    "node_modules",
+    "frontend",
+    "dist",
+    "__pycache__",
+    ".pytest*",
+    "data",
+    "models",
+    "outputs",
+    "docs",
+]

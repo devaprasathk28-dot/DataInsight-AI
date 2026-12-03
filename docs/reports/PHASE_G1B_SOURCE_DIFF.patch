@@ -1,0 +1,920 @@
+--- a/frontend/src/App.jsx
++++ b/frontend/src/App.jsx
+@@ -2446,12 +2446,12 @@
+                     <table className="w-full text-left text-xs text-gray-300">
+                       <thead className="bg-gray-950 text-gray-500 font-bold uppercase tracking-wider border-b border-gray-800">
+                         <tr>
+-                          <th className="px-6 py-4 rounded-tl-lg">Model</th>
+-                          <th className="px-6 py-4">F1 Score</th>
+-                          <th className="px-6 py-4">Accuracy</th>
+-                          <th className="px-6 py-4">Precision</th>
+-                          <th className="px-6 py-4">Recall</th>
+-                          <th className="px-6 py-4 rounded-tr-lg">ROC-AUC</th>
++                          <th scope="col" className="px-6 py-4 rounded-tl-lg">Model</th>
++                          <th scope="col" className="px-6 py-4">F1 Score</th>
++                          <th scope="col" className="px-6 py-4">Accuracy</th>
++                          <th scope="col" className="px-6 py-4">Precision</th>
++                          <th scope="col" className="px-6 py-4">Recall</th>
++                          <th scope="col" className="px-6 py-4 rounded-tr-lg">ROC-AUC</th>
+                         </tr>
+                       </thead>
+                       <tbody className="divide-y divide-gray-800">
+@@ -3448,12 +3448,12 @@
+                     <table className="w-full text-left text-xs text-gray-300">
+                       <thead className="bg-gray-950 text-gray-500 font-bold uppercase tracking-wider border-b border-gray-800">
+                         <tr>
+-                          <th className="px-6 py-4 rounded-tl-lg">Remediation Scenario</th>
+-                          <th className="px-6 py-4">Simulated Quality Score</th>
+-                          <th className="px-6 py-4">Binary Readiness</th>
+-                          <th className="px-6 py-4">Readiness Tier</th>
+-                          <th className="px-6 py-4">Active Risks</th>
+-                          <th className="px-6 py-4 rounded-tr-lg">Overall Health Status</th>
++                          <th scope="col" className="px-6 py-4 rounded-tl-lg">Remediation Scenario</th>
++                          <th scope="col" className="px-6 py-4">Simulated Quality Score</th>
++                          <th scope="col" className="px-6 py-4">Binary Readiness</th>
++                          <th scope="col" className="px-6 py-4">Readiness Tier</th>
++                          <th scope="col" className="px-6 py-4">Active Risks</th>
++                          <th scope="col" className="px-6 py-4 rounded-tr-lg">Overall Health Status</th>
+                         </tr>
+                       </thead>
+                       <tbody className="divide-y divide-gray-800">
+@@ -3821,8 +3821,9 @@
+                   {/* Version Comparison Selector Bar */}
+                   <div className="mt-6 pt-6 border-t border-gray-800/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                     <div className="md:col-span-4">
+-                      <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Version A (Base)</label>
++                      <label htmlFor="history-compare-version-a" className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Version A (Base)</label>
+                       <select
++                        id="history-compare-version-a"
+                         value={compareVersionA}
+                         onChange={(e) => setCompareVersionA(e.target.value)}
+                         className="w-full bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-purple-500 font-mono"
+@@ -3836,8 +3837,9 @@
+                       </select>
+                     </div>
+                     <div className="md:col-span-4">
+-                      <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Version B (Comparison)</label>
++                      <label htmlFor="history-compare-version-b" className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Version B (Comparison)</label>
+                       <select
++                        id="history-compare-version-b"
+                         value={compareVersionB}
+                         onChange={(e) => setCompareVersionB(e.target.value)}
+                         className="w-full bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-purple-500 font-mono"
+@@ -3969,12 +3971,12 @@
+                       <table className="w-full text-left text-xs">
+                         <thead className="bg-gray-950/60 text-gray-400 uppercase tracking-wider font-semibold border-b border-gray-800">
+                           <tr>
+-                            <th className="p-3.5">Version ID</th>
+-                            <th className="p-3.5">Dataset / Tag</th>
+-                            <th className="p-3.5">SHA-256 Fingerprint</th>
+-                            <th className="p-3.5">Dimensions</th>
+-                            <th className="p-3.5">Registered</th>
+-                            <th className="p-3.5 text-right">Actions</th>
++                            <th scope="col" className="p-3.5">Version ID</th>
++                            <th scope="col" className="p-3.5">Dataset / Tag</th>
++                            <th scope="col" className="p-3.5">SHA-256 Fingerprint</th>
++                            <th scope="col" className="p-3.5">Dimensions</th>
++                            <th scope="col" className="p-3.5">Registered</th>
++                            <th scope="col" className="p-3.5 text-right">Actions</th>
+                           </tr>
+                         </thead>
+                         <tbody className="divide-y divide-gray-800/60 text-gray-300">
+@@ -4053,30 +4055,25 @@
+ 
+                 {/* Version Lineage & Details Drawer / Modal */}
+                 {versionDetailsModal && (
+-                  <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+-                    <motion.div
+-                      initial={{ scale: 0.95, opacity: 0 }}
+-                      animate={{ scale: 1, opacity: 1 }}
+-                      className="bg-gray-900 border border-gray-800 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-6"
+-                    >
+-                      <div className="flex items-center justify-between pb-4 border-b border-gray-800">
+-                        <div className="flex items-center gap-3">
+-                          <span className="px-3 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-mono font-bold text-sm border border-purple-500/30">
+-                            {versionDetailsModal.version_id}
+-                          </span>
+-                          <div>
+-                            <h3 className="text-base font-bold text-white">{versionDetailsModal.filename}</h3>
+-                            <p className="text-xs text-gray-400">Created: {new Date(versionDetailsModal.created_at).toLocaleString()}</p>
+-                          </div>
+-                        </div>
+-                        <button
+-                          onClick={() => setVersionDetailsModal(null)}
+-                          className="p-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white transition"
+-                        >
+-                          ✕
+-                        </button>
+-                      </div>
+-
++                  <Modal
++                    isOpen={!!versionDetailsModal}
++                    onClose={() => setVersionDetailsModal(null)}
++                    title={`${versionDetailsModal.version_id} — ${versionDetailsModal.filename}`}
++                    subtitle={`Created: ${new Date(versionDetailsModal.created_at).toLocaleString()}`}
++                    ariaLabel={`Dataset Version Lineage: ${versionDetailsModal.version_id}`}
++                    maxWidth="max-w-2xl"
++                    footer={
++                      <Button
++                        variant="secondary"
++                        size="sm"
++                        onClick={() => setVersionDetailsModal(null)}
++                        ariaLabel="Close version details dialog"
++                      >
++                        Close Details
++                      </Button>
++                    }
++                  >
++                    <div className="space-y-6">
+                       {/* Fingerprint details */}
+                       <div className="bg-gray-950 p-4 rounded-xl border border-gray-800 space-y-2">
+                         <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Content SHA-256</span>
+@@ -4124,17 +4121,8 @@
+                           </div>
+                         )}
+                       </div>
+-
+-                      <div className="pt-2 flex justify-end">
+-                        <button
+-                          onClick={() => setVersionDetailsModal(null)}
+-                          className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold rounded-lg transition"
+-                        >
+-                          Close Details
+-                        </button>
+-                      </div>
+-                    </motion.div>
+-                  </div>
++                    </div>
++                  </Modal>
+                 )}
+ 
+               </motion.div>
+@@ -4178,8 +4166,9 @@
+                   {/* Version Selectors & Trigger Bar */}
+                   <div className="mt-6 pt-6 border-t border-gray-800/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                     <div className="md:col-span-4">
+-                      <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Reference Version (Baseline)</label>
++                      <label htmlFor="drift-ref-version" className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Reference Version (Baseline)</label>
+                       <select
++                        id="drift-ref-version"
+                         value={driftRefVersion}
+                         onChange={(e) => setDriftRefVersion(e.target.value)}
+                         className="w-full bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-blue-500 font-mono"
+@@ -4193,8 +4182,9 @@
+                       </select>
+                     </div>
+                     <div className="md:col-span-4">
+-                      <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Current Version (Monitoring)</label>
++                      <label htmlFor="drift-cur-version" className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Current Version (Monitoring)</label>
+                       <select
++                        id="drift-cur-version"
+                         value={driftCurVersion}
+                         onChange={(e) => setDriftCurVersion(e.target.value)}
+                         className="w-full bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-blue-500 font-mono"
+@@ -4208,8 +4198,9 @@
+                       </select>
+                     </div>
+                     <div className="md:col-span-2">
+-                      <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Target Col (Opt)</label>
++                      <label htmlFor="drift-target-col" className="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Target Col (Opt)</label>
+                       <input
++                        id="drift-target-col"
+                         type="text"
+                         placeholder="e.g. target"
+                         value={driftTargetCol}
+@@ -4608,8 +4599,9 @@
+                   <h3 className="text-sm font-bold text-gray-200">Evaluate Model Performance Shift</h3>
+                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 mb-1">Reference Dataset (Baseline)</label>
++                      <label htmlFor="perf-ref-version" className="block text-xs font-semibold text-gray-400 mb-1">Reference Dataset (Baseline)</label>
+                       <select
++                        id="perf-ref-version"
+                         value={perfRefVersion}
+                         onChange={(e) => setPerfRefVersion(e.target.value)}
+                         className="w-full bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-purple-500 font-mono"
+@@ -4624,8 +4616,9 @@
+                     </div>
+ 
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 mb-1">Current Dataset (Candidate)</label>
++                      <label htmlFor="perf-cur-version" className="block text-xs font-semibold text-gray-400 mb-1">Current Dataset (Candidate)</label>
+                       <select
++                        id="perf-cur-version"
+                         value={perfCurVersion}
+                         onChange={(e) => setPerfCurVersion(e.target.value)}
+                         className="w-full bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-purple-500 font-mono"
+@@ -4640,8 +4633,9 @@
+                     </div>
+ 
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 mb-1">Experiment / Model (Optional)</label>
++                      <label htmlFor="perf-experiment-id" className="block text-xs font-semibold text-gray-400 mb-1">Experiment / Model (Optional)</label>
+                       <select
++                        id="perf-experiment-id"
+                         value={perfExperimentId}
+                         onChange={(e) => setPerfExperimentId(e.target.value)}
+                         className="w-full bg-gray-950 border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-purple-500 font-mono"
+@@ -4656,8 +4650,9 @@
+                     </div>
+ 
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 mb-1">Target Column (Optional)</label>
++                      <label htmlFor="perf-target-col" className="block text-xs font-semibold text-gray-400 mb-1">Target Column (Optional)</label>
+                       <input
++                        id="perf-target-col"
+                         type="text"
+                         placeholder="e.g. Quality_Score or target"
+                         value={perfTargetCol}
+@@ -5114,8 +5109,9 @@
+                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+                     {/* Reference Version */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 mb-1">Reference Dataset Version *</label>
++                      <label htmlFor="robustness-ref-version" className="block text-xs font-semibold text-gray-400 mb-1">Reference Dataset Version *</label>
+                       <select
++                        id="robustness-ref-version"
+                         value={robustnessRefVersion}
+                         onChange={(e) => setRobustnessRefVersion(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-cyan-500 font-mono"
+@@ -5131,8 +5127,9 @@
+ 
+                     {/* Evaluation Version */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 mb-1">Evaluation Dataset Version</label>
++                      <label htmlFor="robustness-eval-version" className="block text-xs font-semibold text-gray-400 mb-1">Evaluation Dataset Version</label>
+                       <select
++                        id="robustness-eval-version"
+                         value={robustnessEvalVersion}
+                         onChange={(e) => setRobustnessEvalVersion(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-cyan-500 font-mono"
+@@ -5148,8 +5145,9 @@
+ 
+                     {/* Model Architecture */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 mb-1">Model Architecture</label>
++                      <label htmlFor="robustness-model" className="block text-xs font-semibold text-gray-400 mb-1">Model Architecture</label>
+                       <select
++                        id="robustness-model"
+                         value={robustnessModel}
+                         onChange={(e) => setRobustnessModel(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-cyan-500"
+@@ -5164,8 +5162,9 @@
+ 
+                     {/* Task Type */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 mb-1">Task Family</label>
++                      <label htmlFor="robustness-task" className="block text-xs font-semibold text-gray-400 mb-1">Task Family</label>
+                       <select
++                        id="robustness-task"
+                         value={robustnessTask}
+                         onChange={(e) => setRobustnessTask(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-cyan-500"
+@@ -5674,10 +5673,11 @@
+                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                     {/* Reference Version */}
+                     <div>
+-                      <label className="block text-xs font-medium text-gray-400 mb-1">
++                      <label htmlFor="benchmark-ref-version" className="block text-xs font-medium text-gray-400 mb-1">
+                         Reference Dataset Version <span className="text-rose-400">*</span>
+                       </label>
+                       <select
++                        id="benchmark-ref-version"
+                         value={benchmarkRefVersion}
+                         onChange={(e) => setBenchmarkRefVersion(e.target.value)}
+                         className="w-full px-3 py-2 bg-gray-800/80 border border-gray-700 rounded-lg text-sm text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
+@@ -5693,8 +5693,9 @@
+ 
+                     {/* Task Type */}
+                     <div>
+-                      <label className="block text-xs font-medium text-gray-400 mb-1">Task Family</label>
++                      <label htmlFor="benchmark-task" className="block text-xs font-medium text-gray-400 mb-1">Task Family</label>
+                       <select
++                        id="benchmark-task"
+                         value={benchmarkTask}
+                         onChange={(e) => handleTaskChange(e.target.value)}
+                         className="w-full px-3 py-2 bg-gray-800/80 border border-gray-700 rounded-lg text-sm text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
+@@ -5708,10 +5709,11 @@
+ 
+                     {/* Target Column */}
+                     <div>
+-                      <label className="block text-xs font-medium text-gray-400 mb-1">
++                      <label htmlFor="benchmark-target-col" className="block text-xs font-medium text-gray-400 mb-1">
+                         Target Column <span className="text-gray-500 font-normal">(optional)</span>
+                       </label>
+                       <input
++                        id="benchmark-target-col"
+                         type="text"
+                         placeholder="e.g. quality_score, readiness_tier"
+                         value={benchmarkTargetCol}
+@@ -5722,8 +5724,9 @@
+ 
+                     {/* CV Folds */}
+                     <div>
+-                      <label className="block text-xs font-medium text-gray-400 mb-1">Cross-Validation Folds</label>
++                      <label htmlFor="benchmark-folds" className="block text-xs font-medium text-gray-400 mb-1">Cross-Validation Folds</label>
+                       <select
++                        id="benchmark-folds"
+                         value={benchmarkFolds}
+                         onChange={(e) => setBenchmarkFolds(Number(e.target.value))}
+                         className="w-full px-3 py-2 bg-gray-800/80 border border-gray-700 rounded-lg text-sm text-white focus:ring-1 focus:ring-blue-500 focus:outline-none"
+@@ -6300,10 +6303,11 @@
+                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                     {/* Reference Version */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
++                      <label htmlFor="calibration-ref-version" className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                         Reference Dataset *
+                       </label>
+                       <select
++                        id="calibration-ref-version"
+                         value={calibrationRefVersion}
+                         onChange={(e) => setCalibrationRefVersion(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500 text-xs"
+@@ -6319,10 +6323,11 @@
+ 
+                     {/* Candidate Model */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
++                      <label htmlFor="calibration-model-name" className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                         Candidate Model *
+                       </label>
+                       <select
++                        id="calibration-model-name"
+                         value={calibrationModelName}
+                         onChange={(e) => setCalibrationModelName(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500 text-xs"
+@@ -6340,10 +6345,11 @@
+ 
+                     {/* Task Type */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
++                      <label htmlFor="calibration-task" className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                         Task Type *
+                       </label>
+                       <select
++                        id="calibration-task"
+                         value={calibrationTask}
+                         onChange={(e) => setCalibrationTask(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500 text-xs"
+@@ -6357,10 +6363,11 @@
+ 
+                     {/* Target Column */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
++                      <label htmlFor="calibration-target-col" className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                         Target Column
+                       </label>
+                       <input
++                        id="calibration-target-col"
+                         type="text"
+                         placeholder="e.g. readiness_tier (optional)"
+                         value={calibrationTargetCol}
+@@ -6913,10 +6920,11 @@
+                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                     {/* Reference Version */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
++                      <label htmlFor="selective-ref-version" className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                         Reference Dataset *
+                       </label>
+                       <select
++                        id="selective-ref-version"
+                         value={selectiveRefVersion}
+                         onChange={(e) => setSelectiveRefVersion(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500 text-xs"
+@@ -6932,10 +6940,11 @@
+ 
+                     {/* Candidate Model */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
++                      <label htmlFor="selective-model-name" className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                         Candidate Model *
+                       </label>
+                       <select
++                        id="selective-model-name"
+                         value={selectiveModelName}
+                         onChange={(e) => setSelectiveModelName(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500 text-xs"
+@@ -6953,10 +6962,11 @@
+ 
+                     {/* Task Type */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
++                      <label htmlFor="selective-task" className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                         Task Type *
+                       </label>
+                       <select
++                        id="selective-task"
+                         value={selectiveTask}
+                         onChange={(e) => setSelectiveTask(e.target.value)}
+                         className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500 text-xs"
+@@ -6970,10 +6980,11 @@
+ 
+                     {/* Target Column */}
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
++                      <label htmlFor="selective-target-col" className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                         Target Column
+                       </label>
+                       <input
++                        id="selective-target-col"
+                         type="text"
+                         placeholder="e.g. target_col (optional)"
+                         value={selectiveTargetCol}
+@@ -7529,7 +7540,7 @@
+                 {/* Hero Input: What Are You Trying to Solve? */}
+                 <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 shadow-xl space-y-4">
+                   <div className="flex items-center justify-between">
+-                    <label className="text-sm font-semibold text-gray-200 flex items-center space-x-2">
++                    <label htmlFor="problem-formulation-prompt" className="text-sm font-semibold text-gray-200 flex items-center space-x-2">
+                       <Target className="h-4 w-4 text-indigo-400" />
+                       <span>What real-world problem are you trying to solve?</span>
+                     </label>
+@@ -7537,6 +7548,7 @@
+                   </div>
+ 
+                   <textarea
++                    id="problem-formulation-prompt"
+                     rows={4}
+                     value={problemPrompt}
+                     onChange={(e) => setProblemPrompt(e.target.value)}
+@@ -10283,10 +10295,11 @@
+                   <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                     {/* Search */}
+                     <div className="md:col-span-2">
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Search Algorithms</label>
++                      <label htmlFor="alg-search-query" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Search Algorithms</label>
+                       <div className="relative">
+                         <Search className="h-3.5 w-3.5 absolute left-3 top-2.5 text-gray-500" />
+                         <input
++                          id="alg-search-query"
+                           type="text"
+                           value={algSearchQuery}
+                           onChange={(e) => setAlgSearchQuery(e.target.value)}
+@@ -10298,8 +10311,9 @@
+ 
+                     {/* Family Filter */}
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Family</label>
++                      <label htmlFor="alg-family-filter" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Family</label>
+                       <select
++                        id="alg-family-filter"
+                         value={algFamilyFilter}
+                         onChange={(e) => { setAlgFamilyFilter(e.target.value); }}
+                         className="w-full px-2 py-1.5 bg-gray-950 border border-gray-800 rounded-lg text-xs text-gray-300 focus:outline-none focus:border-violet-500"
+@@ -10313,8 +10327,9 @@
+ 
+                     {/* Paradigm Filter */}
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Paradigm</label>
++                      <label htmlFor="alg-paradigm-filter" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Paradigm</label>
+                       <select
++                        id="alg-paradigm-filter"
+                         value={algParadigmFilter}
+                         onChange={(e) => { setAlgParadigmFilter(e.target.value); }}
+                         className="w-full px-2 py-1.5 bg-gray-950 border border-gray-800 rounded-lg text-xs text-gray-300 focus:outline-none focus:border-violet-500"
+@@ -10329,8 +10344,9 @@
+ 
+                     {/* Task Filter */}
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Task Capability</label>
++                      <label htmlFor="alg-task-filter" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Task Capability</label>
+                       <select
++                        id="alg-task-filter"
+                         value={algTaskFilter}
+                         onChange={(e) => { setAlgTaskFilter(e.target.value); }}
+                         className="w-full px-2 py-1.5 bg-gray-950 border border-gray-800 rounded-lg text-xs text-gray-300 focus:outline-none focus:border-violet-500"
+@@ -10344,8 +10360,9 @@
+ 
+                     {/* Status Filter */}
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Status</label>
++                      <label htmlFor="alg-status-filter" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Status</label>
+                       <select
++                        id="alg-status-filter"
+                         value={algStatusFilter}
+                         onChange={(e) => { setAlgStatusFilter(e.target.value); }}
+                         className="w-full px-2 py-1.5 bg-gray-950 border border-gray-800 rounded-lg text-xs text-gray-300 focus:outline-none focus:border-violet-500"
+@@ -10704,8 +10721,9 @@
+ 
+                   <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 text-xs">
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Problem ID (Phase 19) *</label>
++                      <label htmlFor="pda-form-problem-id" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Problem ID (Phase 19) *</label>
+                       <input
++                        id="pda-form-problem-id"
+                         type="text"
+                         value={pdaFormProblemId}
+                         onChange={(e) => setPdaFormProblemId(e.target.value)}
+@@ -10714,8 +10732,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Requirement ID (Phase 20) *</label>
++                      <label htmlFor="pda-form-req-id" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Requirement ID (Phase 20) *</label>
+                       <input
++                        id="pda-form-req-id"
+                         type="text"
+                         value={pdaFormReqId}
+                         onChange={(e) => setPdaFormReqId(e.target.value)}
+@@ -10724,8 +10743,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Candidate ID (Phase 21) *</label>
++                      <label htmlFor="pda-form-cand-id" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Candidate ID (Phase 21) *</label>
+                       <input
++                        id="pda-form-cand-id"
+                         type="text"
+                         value={pdaFormCandId}
+                         onChange={(e) => setPdaFormCandId(e.target.value)}
+@@ -10734,8 +10754,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Verification ID (Phase 22) *</label>
++                      <label htmlFor="pda-form-ver-id" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Verification ID (Phase 22) *</label>
+                       <input
++                        id="pda-form-ver-id"
+                         type="text"
+                         value={pdaFormVerId}
+                         onChange={(e) => setPdaFormVerId(e.target.value)}
+@@ -10744,8 +10765,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Match ID (Phase 23) *</label>
++                      <label htmlFor="pda-form-match-id" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Match ID (Phase 23) *</label>
+                       <input
++                        id="pda-form-match-id"
+                         type="text"
+                         value={pdaFormMatchId}
+                         onChange={(e) => setPdaFormMatchId(e.target.value)}
+@@ -10754,8 +10776,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Algorithm ID (Phase 25) *</label>
++                      <label htmlFor="pda-form-algo-id" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Algorithm ID (Phase 25) *</label>
+                       <input
++                        id="pda-form-algo-id"
+                         type="text"
+                         value={pdaFormAlgoId}
+                         onChange={(e) => setPdaFormAlgoId(e.target.value)}
+@@ -10764,8 +10787,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Registry Snapshot ID *</label>
++                      <label htmlFor="pda-form-snapshot-id" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Registry Snapshot ID *</label>
+                       <input
++                        id="pda-form-snapshot-id"
+                         type="text"
+                         value={pdaFormSnapshotId}
+                         onChange={(e) => setPdaFormSnapshotId(e.target.value)}
+@@ -10774,8 +10798,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Bundle ID (Phase 24, Optional)</label>
++                      <label htmlFor="pda-form-bundle-id" className="text-[10px] text-gray-500 font-mono uppercase block mb-1">Bundle ID (Phase 24, Optional)</label>
+                       <input
++                        id="pda-form-bundle-id"
+                         type="text"
+                         value={pdaFormBundleId}
+                         onChange={(e) => setPdaFormBundleId(e.target.value)}
+@@ -10808,6 +10833,8 @@
+                     <div className="relative flex-1 sm:w-64">
+                       <Search className="h-4 w-4 text-gray-500 absolute left-3 top-2.5" />
+                       <input
++                        id="pda-search-query"
++                        aria-label="Search compatibility analyses"
+                         type="text"
+                         value={pdaSearchQuery}
+                         onChange={(e) => setPdaSearchQuery(e.target.value)}
+@@ -10817,6 +10844,8 @@
+                     </div>
+                     <div>
+                       <select
++                        id="pda-status-filter"
++                        aria-label="Filter analyses by status"
+                         value={pdaStatusFilter}
+                         onChange={(e) => { setPdaStatusFilter(e.target.value); }}
+                         className="px-3 py-1.5 bg-gray-950 border border-gray-800 rounded-lg text-xs text-gray-300 focus:outline-none focus:border-purple-500"
+@@ -11283,8 +11312,9 @@
+ 
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Problem Specification ID (Phase 19)</label>
++                      <label htmlFor="dec-form-problem-id" className="block text-xs font-semibold text-gray-300 mb-1">Problem Specification ID (Phase 19)</label>
+                       <input
++                        id="dec-form-problem-id"
+                         type="text"
+                         placeholder="e.g. PROB-2026-001"
+                         value={decFormProblemId}
+@@ -11293,8 +11323,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Dataset ID (Phase 21/22)</label>
++                      <label htmlFor="dec-form-dataset-id" className="block text-xs font-semibold text-gray-300 mb-1">Dataset ID (Phase 21/22)</label>
+                       <input
++                        id="dec-form-dataset-id"
+                         type="text"
+                         placeholder="e.g. CAND-DS-001"
+                         value={decFormDatasetId}
+@@ -11305,8 +11336,9 @@
+                   </div>
+ 
+                   <div>
+-                    <label className="block text-xs font-semibold text-gray-300 mb-1">Candidate Algorithms (Comma-Separated Phase 25 IDs)</label>
++                    <label htmlFor="dec-form-algorithms" className="block text-xs font-semibold text-gray-300 mb-1">Candidate Algorithms (Comma-Separated Phase 25 IDs)</label>
+                     <input
++                      id="dec-form-algorithms"
+                       type="text"
+                       placeholder="ALG-SKLEARN-RANDOM-FOREST, ALG-SKLEARN-LOGISTIC-REGRESSION, ALG-SKLEARN-GRADIENT-BOOSTING"
+                       value={decFormAlgorithms}
+@@ -11884,8 +11916,9 @@
+ 
+                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Problem ID</label>
++                      <label htmlFor="exp-form-problem-id" className="block text-xs font-semibold text-gray-300 mb-1">Problem ID</label>
+                       <input
++                        id="exp-form-problem-id"
+                         type="text"
+                         value={expFormProblemId}
+                         onChange={(e) => setExpFormProblemId(e.target.value)}
+@@ -11893,8 +11926,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Dataset ID</label>
++                      <label htmlFor="exp-form-dataset-id" className="block text-xs font-semibold text-gray-300 mb-1">Dataset ID</label>
+                       <input
++                        id="exp-form-dataset-id"
+                         type="text"
+                         value={expFormDatasetId}
+                         onChange={(e) => setExpFormDatasetId(e.target.value)}
+@@ -11902,8 +11936,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Algorithm ID</label>
++                      <label htmlFor="exp-form-algorithm-id" className="block text-xs font-semibold text-gray-300 mb-1">Algorithm ID</label>
+                       <input
++                        id="exp-form-algorithm-id"
+                         type="text"
+                         value={expFormAlgorithmId}
+                         onChange={(e) => setExpFormAlgorithmId(e.target.value)}
+@@ -11914,8 +11949,9 @@
+ 
+                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Task Type</label>
++                      <label htmlFor="exp-form-task-type" className="block text-xs font-semibold text-gray-300 mb-1">Task Type</label>
+                       <select
++                        id="exp-form-task-type"
+                         value={expFormTaskType}
+                         onChange={(e) => setExpFormTaskType(e.target.value)}
+                         className="w-full px-3 py-2 bg-gray-950 border border-gray-800 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-cyan-500"
+@@ -11926,8 +11962,9 @@
+                       </select>
+                     </div>
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Split Strategy</label>
++                      <label htmlFor="exp-form-split-strategy" className="block text-xs font-semibold text-gray-300 mb-1">Split Strategy</label>
+                       <select
++                        id="exp-form-split-strategy"
+                         value={expFormSplitStrategy}
+                         onChange={(e) => setExpFormSplitStrategy(e.target.value)}
+                         className="w-full px-3 py-2 bg-gray-950 border border-gray-800 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-cyan-500"
+@@ -11939,9 +11976,11 @@
+                       </select>
+                     </div>
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Folds / Seed</label>
++                      <label htmlFor="exp-form-fold-count" className="block text-xs font-semibold text-gray-300 mb-1">Folds / Seed</label>
+                       <div className="flex gap-2">
+                         <input
++                          id="exp-form-fold-count"
++                          aria-label="Fold count"
+                           type="number"
+                           value={expFormFoldCount}
+                           onChange={(e) => setExpFormFoldCount(e.target.value)}
+@@ -11949,6 +11988,8 @@
+                           placeholder="Folds"
+                         />
+                         <input
++                          id="exp-form-random-seed"
++                          aria-label="Random seed"
+                           type="number"
+                           value={expFormRandomSeed}
+                           onChange={(e) => setExpFormRandomSeed(e.target.value)}
+@@ -11958,8 +11999,9 @@
+                       </div>
+                     </div>
+                     <div>
+-                      <label className="block text-xs font-semibold text-gray-300 mb-1">Target Column</label>
++                      <label htmlFor="exp-form-target-col" className="block text-xs font-semibold text-gray-300 mb-1">Target Column</label>
+                       <input
++                        id="exp-form-target-col"
+                         type="text"
+                         value={expFormTargetCol}
+                         onChange={(e) => setExpFormTargetCol(e.target.value)}
+@@ -12300,8 +12342,9 @@
+                   
+                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+                     <div>
+-                      <label className="block text-gray-400 mb-1">Problem ID</label>
++                      <label htmlFor="eda-form-problem-id" className="block text-gray-400 mb-1">Problem ID</label>
+                       <input
++                        id="eda-form-problem-id"
+                         type="text"
+                         value={edaFormProblemId}
+                         onChange={(e) => setEdaFormProblemId(e.target.value)}
+@@ -12309,8 +12352,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="block text-gray-400 mb-1">Dataset ID</label>
++                      <label htmlFor="eda-form-dataset-id" className="block text-gray-400 mb-1">Dataset ID</label>
+                       <input
++                        id="eda-form-dataset-id"
+                         type="text"
+                         value={edaFormDatasetId}
+                         onChange={(e) => setEdaFormDatasetId(e.target.value)}
+@@ -12318,8 +12362,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="block text-gray-400 mb-1">Dataset Version</label>
++                      <label htmlFor="eda-form-dataset-version" className="block text-gray-400 mb-1">Dataset Version</label>
+                       <input
++                        id="eda-form-dataset-version"
+                         type="text"
+                         value={edaFormDatasetVersion}
+                         onChange={(e) => setEdaFormDatasetVersion(e.target.value)}
+@@ -12330,8 +12375,9 @@
+ 
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                     <div>
+-                      <label className="block text-gray-400 mb-1">Phase 28 Experiment IDs (comma-separated)</label>
++                      <label htmlFor="eda-form-experiments" className="block text-gray-400 mb-1">Phase 28 Experiment IDs (comma-separated)</label>
+                       <input
++                        id="eda-form-experiments"
+                         type="text"
+                         placeholder="e.g. EXP-001, EXP-002, EXP-003"
+                         value={edaFormExperiments}
+@@ -12340,8 +12386,9 @@
+                       />
+                     </div>
+                     <div>
+-                      <label className="block text-gray-400 mb-1">Phase 27 Criteria Profile ID (Optional)</label>
++                      <label htmlFor="eda-form-profile-id" className="block text-gray-400 mb-1">Phase 27 Criteria Profile ID (Optional)</label>
+                       <input
++                        id="eda-form-profile-id"
+                         type="text"
+                         placeholder="e.g. DCP-PROD-2026"
+                         value={edaFormProfileId}
+
+--- a/frontend/test_navigation.test.js
++++ b/frontend/test_navigation.test.js
+@@ -210,3 +210,135 @@
+   assert.ok(opsContent.includes("./ui/PageHeader"), "ModelOperationsView must import PageHeader");
+ });
+ 
++test("Phase G1B: Data-Dependent Empty States Verification for Direct Tool Access", () => {
++  const appPath = path.join(__dirname, "src", "App.jsx");
++  const appContent = fs.readFileSync(appPath, "utf-8");
++
++  const requiredDataTabs = [
++    "dashboard",
++    "analysis",
++    "binary",
++    "multiclass",
++    "multilabel",
++    "xai",
++    "doctor",
++    "what_if",
++    "experiments",
++    "leakage",
++  ];
++
++  for (const tabId of requiredDataTabs) {
++    // Each data-dependent tab must guard with !data or !hasData and render an EmptyState / DatasetRequiredEmptyState
++    const tabMatch = new RegExp(`selectedTab\\s*===?\\s*["']${tabId}["'][\\s\\S]*?(!data|!hasData)[\\s\\S]*?(DatasetRequiredEmptyState|EmptyState)`);
++    assert.ok(
++      tabMatch.test(appContent),
++      `Tool tab "${tabId}" must contain a dataset prerequisite guard rendering an empty state`
++    );
++  }
++});
++
++test("Phase G1B: History Lineage Modal uses accessible Modal component", () => {
++  const appPath = path.join(__dirname, "src", "App.jsx");
++  const appContent = fs.readFileSync(appPath, "utf-8");
++
++  // Modal must be used for versionDetailsModal
++  assert.ok(
++    /<Modal\s+isOpen=\{!!versionDetailsModal\}/.test(appContent),
++    "History lineage modal must use the accessible shared Modal component"
++  );
++  assert.ok(
++    appContent.includes("ariaLabel={`Dataset Version Lineage: ${versionDetailsModal.version_id}`}") ||
++    appContent.includes('ariaLabel="Dataset Version Lineage'),
++    "History lineage modal must specify an explicit accessible ariaLabel"
++  );
++});
++
++test("Phase G1B: Form Controls Accessibility (htmlFor and ID Pairings)", () => {
++  const appPath = path.join(__dirname, "src", "App.jsx");
++  const appContent = fs.readFileSync(appPath, "utf-8");
++
++  const expectedPairings = [
++    // History comparison
++    { label: 'htmlFor="history-compare-version-a"', id: 'id="history-compare-version-a"' },
++    { label: 'htmlFor="history-compare-version-b"', id: 'id="history-compare-version-b"' },
++    // Problem prompt
++    { label: 'htmlFor="problem-formulation-prompt"', id: 'id="problem-formulation-prompt"' },
++    // Drift
++    { label: 'htmlFor="drift-ref-version"', id: 'id="drift-ref-version"' },
++    { label: 'htmlFor="drift-cur-version"', id: 'id="drift-cur-version"' },
++    { label: 'htmlFor="drift-target-col"', id: 'id="drift-target-col"' },
++    // Performance
++    { label: 'htmlFor="perf-ref-version"', id: 'id="perf-ref-version"' },
++    { label: 'htmlFor="perf-cur-version"', id: 'id="perf-cur-version"' },
++    { label: 'htmlFor="perf-experiment-id"', id: 'id="perf-experiment-id"' },
++    { label: 'htmlFor="perf-target-col"', id: 'id="perf-target-col"' },
++    // Robustness
++    { label: 'htmlFor="robustness-ref-version"', id: 'id="robustness-ref-version"' },
++    { label: 'htmlFor="robustness-eval-version"', id: 'id="robustness-eval-version"' },
++    { label: 'htmlFor="robustness-model"', id: 'id="robustness-model"' },
++    { label: 'htmlFor="robustness-task"', id: 'id="robustness-task"' },
++    // Benchmarks
++    { label: 'htmlFor="benchmark-ref-version"', id: 'id="benchmark-ref-version"' },
++    { label: 'htmlFor="benchmark-task"', id: 'id="benchmark-task"' },
++    { label: 'htmlFor="benchmark-target-col"', id: 'id="benchmark-target-col"' },
++    // Calibration
++    { label: 'htmlFor="calibration-ref-version"', id: 'id="calibration-ref-version"' },
++    { label: 'htmlFor="calibration-model-name"', id: 'id="calibration-model-name"' },
++    // Selective
++    { label: 'htmlFor="selective-ref-version"', id: 'id="selective-ref-version"' },
++    { label: 'htmlFor="selective-model-name"', id: 'id="selective-model-name"' },
++    // Algorithms
++    { label: 'htmlFor="alg-search-query"', id: 'id="alg-search-query"' },
++    { label: 'htmlFor="alg-family-filter"', id: 'id="alg-family-filter"' },
++    { label: 'htmlFor="alg-paradigm-filter"', id: 'id="alg-paradigm-filter"' },
++    { label: 'htmlFor="alg-task-filter"', id: 'id="alg-task-filter"' },
++    { label: 'htmlFor="alg-status-filter"', id: 'id="alg-status-filter"' },
++    // PDA
++    { label: 'htmlFor="pda-form-problem-id"', id: 'id="pda-form-problem-id"' },
++    { label: 'htmlFor="pda-form-req-id"', id: 'id="pda-form-req-id"' },
++    { label: 'htmlFor="pda-form-cand-id"', id: 'id="pda-form-cand-id"' },
++    { label: 'htmlFor="pda-form-ver-id"', id: 'id="pda-form-ver-id"' },
++    { label: 'htmlFor="pda-form-match-id"', id: 'id="pda-form-match-id"' },
++    { label: 'htmlFor="pda-form-algo-id"', id: 'id="pda-form-algo-id"' },
++    { label: 'htmlFor="pda-form-snapshot-id"', id: 'id="pda-form-snapshot-id"' },
++    { label: 'htmlFor="pda-form-bundle-id"', id: 'id="pda-form-bundle-id"' },
++    // Decisions
++    { label: 'htmlFor="dec-form-problem-id"', id: 'id="dec-form-problem-id"' },
++    { label: 'htmlFor="dec-form-dataset-id"', id: 'id="dec-form-dataset-id"' },
++    { label: 'htmlFor="dec-form-algorithms"', id: 'id="dec-form-algorithms"' },
++    // Algo Experiments
++    { label: 'htmlFor="exp-form-problem-id"', id: 'id="exp-form-problem-id"' },
++    { label: 'htmlFor="exp-form-dataset-id"', id: 'id="exp-form-dataset-id"' },
++    { label: 'htmlFor="exp-form-algorithm-id"', id: 'id="exp-form-algorithm-id"' },
++    { label: 'htmlFor="exp-form-task-type"', id: 'id="exp-form-task-type"' },
++    { label: 'htmlFor="exp-form-split-strategy"', id: 'id="exp-form-split-strategy"' },
++    { label: 'htmlFor="exp-form-fold-count"', id: 'id="exp-form-fold-count"' },
++    { label: 'htmlFor="exp-form-target-col"', id: 'id="exp-form-target-col"' },
++    // Decision Intelligence
++    { label: 'htmlFor="eda-form-problem-id"', id: 'id="eda-form-problem-id"' },
++    { label: 'htmlFor="eda-form-dataset-id"', id: 'id="eda-form-dataset-id"' },
++    { label: 'htmlFor="eda-form-dataset-version"', id: 'id="eda-form-dataset-version"' },
++    { label: 'htmlFor="eda-form-experiments"', id: 'id="eda-form-experiments"' },
++    { label: 'htmlFor="eda-form-profile-id"', id: 'id="eda-form-profile-id"' },
++  ];
++
++  for (const pairing of expectedPairings) {
++    assert.ok(appContent.includes(pairing.label), `Missing label with ${pairing.label}`);
++    assert.ok(appContent.includes(pairing.id), `Missing control with ${pairing.id}`);
++  }
++});
++
++test("Phase G1B: Table Column Header Accessibility (scope='col')", () => {
++  const appPath = path.join(__dirname, "src", "App.jsx");
++  const appContent = fs.readFileSync(appPath, "utf-8");
++
++  // Ensure tables in App.jsx specify scope="col" on <th>
++  const binaryTableHeaders = appContent.includes('<th scope="col" className="px-6 py-4 rounded-tl-lg">Model</th>');
++  assert.ok(binaryTableHeaders, "Binary benchmarks table must use scope='col' on headers");
++
++  const whatIfTableHeaders = appContent.includes('<th scope="col" className="px-6 py-4 rounded-tl-lg">Remediation Scenario</th>');
++  assert.ok(whatIfTableHeaders, "What-If matrix table must use scope='col' on headers");
++
++  const historyTableHeaders = appContent.includes('<th scope="col" className="p-3.5">Version ID</th>');
++  assert.ok(historyTableHeaders, "History canonical table must use scope='col' on headers");
++});
+

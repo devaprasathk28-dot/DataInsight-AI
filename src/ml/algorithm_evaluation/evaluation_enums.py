@@ -1,0 +1,136 @@
+"""Phase 28 — Controlled Vocabulary and Enums for Empirical Algorithm Evaluation.
+
+Defines exact controlled statuses, split strategies, metric directions,
+failure categories, and eligibility states.
+"""
+
+from enum import Enum
+
+
+class ExperimentStatus(str, Enum):
+    """Controlled lifecycle statuses for an experiment.
+    
+    STRICT INVARIANT: No BEST, WINNER, RECOMMENDED, OPTIMAL, PRODUCTION_READY.
+    """
+    PLANNED = "PLANNED"
+    VALIDATING = "VALIDATING"
+    READY = "READY"
+    RUNNING = "RUNNING"
+    COMPLETED = "COMPLETED"
+    PARTIALLY_COMPLETED = "PARTIALLY_COMPLETED"
+    FAILED = "FAILED"
+    INVALID = "INVALID"
+    CANCELLED = "CANCELLED"
+    SUPERSEDED = "SUPERSEDED"
+
+
+class ExperimentEligibilityStatus(str, Enum):
+    """Eligibility status of an algorithm before experiment execution."""
+    ELIGIBLE = "ELIGIBLE"
+    CONDITIONAL = "CONDITIONAL"
+    BLOCKED = "BLOCKED"
+    INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
+
+
+class SplitStrategy(str, Enum):
+    """Supported cross-validation and data splitting strategies."""
+    K_FOLD = "K_FOLD"
+    REPEATED_K_FOLD = "REPEATED_K_FOLD"
+    STRATIFIED_K_FOLD = "STRATIFIED_K_FOLD"
+    REPEATED_STRATIFIED_K_FOLD = "REPEATED_STRATIFIED_K_FOLD"
+    GROUP_K_FOLD = "GROUP_K_FOLD"
+    STRATIFIED_GROUP_K_FOLD = "STRATIFIED_GROUP_K_FOLD"
+    TIME_SERIES_SPLIT = "TIME_SERIES_SPLIT"
+    HOLDOUT = "HOLDOUT"
+    GROUP_HOLDOUT = "GROUP_HOLDOUT"
+    TEMPORAL_HOLDOUT = "TEMPORAL_HOLDOUT"
+
+
+class MetricDirection(str, Enum):
+    """Direction of optimization for an evaluation metric."""
+    HIGHER_IS_BETTER = "HIGHER_IS_BETTER"
+    LOWER_IS_BETTER = "LOWER_IS_BETTER"
+    TARGET_RANGE = "TARGET_RANGE"
+    NEUTRAL = "NEUTRAL"
+
+
+class TaskType(str, Enum):
+    """Supported machine learning task types."""
+    BINARY_CLASSIFICATION = "BINARY_CLASSIFICATION"
+    MULTICLASS_CLASSIFICATION = "MULTICLASS_CLASSIFICATION"
+    MULTILABEL_CLASSIFICATION = "MULTILABEL_CLASSIFICATION"
+    REGRESSION = "REGRESSION"
+    CLUSTERING = "CLUSTERING"
+    ANOMALY_DETECTION = "ANOMALY_DETECTION"
+    RANKING = "RANKING"
+    TIME_SERIES_FORECASTING = "TIME_SERIES_FORECASTING"
+
+
+class UncertaintyMethod(str, Enum):
+    """Methods used to quantify uncertainty across evaluation runs/folds."""
+    FOLD_VARIABILITY = "FOLD_VARIABILITY"
+    BOOTSTRAP_CI = "BOOTSTRAP_CI"
+    REPEATED_CV_VARIABILITY = "REPEATED_CV_VARIABILITY"
+    PAIRED_FOLD_DIFFERENCE = "PAIRED_FOLD_DIFFERENCE"
+    EXACT_CONFIDENCE_INTERVAL = "EXACT_CONFIDENCE_INTERVAL"
+
+
+class StatisticalTestMethod(str, Enum):
+    """Supported paired statistical comparison tests."""
+    PAIRED_T_TEST = "PAIRED_T_TEST"
+    WILCOXON_SIGNED_RANK = "WILCOXON_SIGNED_RANK"
+    BOOTSTRAP_PAIRED_DIFFERENCE = "BOOTSTRAP_PAIRED_DIFFERENCE"
+    MCNEMAR = "MCNEMAR"
+    PERMUTATION_TEST = "PERMUTATION_TEST"
+
+
+class FailureCategory(str, Enum):
+    """Structured categories of experiment and evaluation failures."""
+    DATA_ERROR = "DATA_ERROR"
+    SCHEMA_ERROR = "SCHEMA_ERROR"
+    TARGET_ERROR = "TARGET_ERROR"
+    SPLIT_ERROR = "SPLIT_ERROR"
+    PREPROCESSING_ERROR = "PREPROCESSING_ERROR"
+    TRAINING_ERROR = "TRAINING_ERROR"
+    MEMORY_ERROR = "MEMORY_ERROR"
+    TIMEOUT = "TIMEOUT"
+    DEPENDENCY_ERROR = "DEPENDENCY_ERROR"
+    RESOURCE_ERROR = "RESOURCE_ERROR"
+    NUMERICAL_ERROR = "NUMERICAL_ERROR"
+    UNKNOWN_ERROR = "UNKNOWN_ERROR"
+
+
+class LeakageType(str, Enum):
+    """Leakage inspection categories for experiments."""
+    TARGET_LEAKAGE = "TARGET_LEAKAGE"
+    TRAIN_TEST_CONTAMINATION = "TRAIN_TEST_CONTAMINATION"
+    DUPLICATE_LEAKAGE = "DUPLICATE_LEAKAGE"
+    GROUP_LEAKAGE = "GROUP_LEAKAGE"
+    TEMPORAL_LEAKAGE = "TEMPORAL_LEAKAGE"
+    PREPROCESSING_LEAKAGE = "PREPROCESSING_LEAKAGE"
+    FEATURE_SELECTION_LEAKAGE = "FEATURE_SELECTION_LEAKAGE"
+    IMPUTATION_LEAKAGE = "IMPUTATION_LEAKAGE"
+    SCALING_LEAKAGE = "SCALING_LEAKAGE"
+    ENCODING_LEAKAGE = "ENCODING_LEAKAGE"
+    RESAMPLING_LEAKAGE = "RESAMPLING_LEAKAGE"
+
+
+class LeakageStatus(str, Enum):
+    """Leakage detection status."""
+    CONFIRMED = "CONFIRMED"
+    SUSPICIOUS = "SUSPICIOUS"
+    POTENTIAL = "POTENTIAL"
+    NOT_DETECTED = "NOT_DETECTED"
+    UNKNOWN = "UNKNOWN"
+
+
+class EvidenceSourceType(str, Enum):
+    """Evidence provenance source types."""
+    EMPIRICAL_RUN = "EMPIRICAL_RUN"
+    EMPIRICAL_FOLD = "EMPIRICAL_FOLD"
+    DATASET_METADATA = "DATASET_METADATA"
+    ALGORITHM_REGISTRY = "ALGORITHM_REGISTRY"
+    EXPERIMENT_PROTOCOL = "EXPERIMENT_PROTOCOL"
+    ENVIRONMENT_CAPTURE = "ENVIRONMENT_CAPTURE"
+    EXTERNAL_BENCHMARK = "EXTERNAL_BENCHMARK"
+    CURRENT_DATASET_EMPIRICAL_RESULT = "CURRENT_DATASET_EMPIRICAL_RESULT"
